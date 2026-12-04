@@ -6,6 +6,29 @@
       <div class="badge badge-soft badge-warning">A patcher : {{ watched_cves }}</div>
     </div>
 
+    <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
+      <h2>Déclarer une alerte interne</h2>
+
+      <label class="label">Identifiant CVE *</label>
+      <input type="text" class="input" />
+
+      <label class="label">Titre *</label>
+      <input type="text" class="input" />
+
+      <label class="label">Score CVSS</label>
+      <input type="text" class="input" />
+
+      <label class="label">Stack concernée</label>
+        <select type="text" class="input select" placeholder="Stack technique">
+          <option v-for="stack in authorised_stack">{{ stack }}</option>
+        </select>
+      
+      <label class="label">Déscription technique</label>
+      <input type="text" class="input" />
+
+      <button class="btn btn-primary">Déclarer l'alerte</button>
+    </fieldset>
+
     <div>
       <h2 class="">Flux des vulnérabilités</h2>
 
