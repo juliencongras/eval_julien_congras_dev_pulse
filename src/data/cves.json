@@ -1,0 +1,26 @@
+[
+    {
+        "id": "CVE-2026-10421",
+        "title": "Prototype Pollution in JSON parser middleware",
+        "cvss": 9.8,
+        "stack": "Node.js",
+        "description": "Unauthenticated attackers can inject arbitrary object properties via crafted JSON payloads leading to Remote Code Execution.",
+        "publishedAt": "2026-11-12"
+    },
+    {
+        "id": "CVE-2026-20899",
+        "title": "Stored XSS in markdown comment preview",
+        "cvss": 7.5,
+        "stack": "Vue",
+        "description": "Faille critique <img src=x onerror=alert('XSS')> dans le rendu HTML non échappé des commentaires utilisateurs.",
+        "publishedAt": "2026-11-18"
+    },
+    {
+        "id": "CVE-2026-30112",
+        "title": "Incomplete advisory record (corrupted feed entry)",
+        "cvss": null,
+        "stack": null,
+        "description": "Entrée volontairement incomplète pour valider la programmation défensive et les valeurs par défaut.",
+        "publishedAt": "2026-11-20"
+    }
+]
