@@ -27,4 +27,8 @@
   });
   //placeholder at zero for now.
   const watched_cves = computed(() => 0);
+
+  //test to see if the cvss changes to 0
+  console.log(cleaned_cves.value[2]);
+  
 </script>
