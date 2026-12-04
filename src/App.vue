@@ -1,47 +1,27 @@
-<script setup>
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
-</script>
-
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
-
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-    </div>
-  </header>
-
   <main>
-    <TheWelcome />
+    <div>
+      <p>Affichées : {{ cves_displayed }}</p>
+      <p>Critiques (CVSS >= 9) : {{ critical_cves }}</p>
+      <p>A patcher : {{ watched_cves }}</p>
+    </div>
   </main>
 </template>
 
-<style scoped>
-header {
-  line-height: 1.5;
-}
+<script setup>
+  import { ref, computed } from 'vue';
+  import cves from './data/cves.json';
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-}
-</style>
+  const cves_displayed = computed(() => cves.length);
+  const critical_cves = computed(() => {
+    var count = 0;
+    for(const x of cves){
+      if(x.cvss >= 9){
+        count += 1;
+      }
+    }
+    return count;
+  });
+  //placeholder at zero for now.
+  const watched_cves = computed(() => 0);
+</script>
