@@ -1,9 +1,9 @@
 <template>
   <main>
-    <div>
-      <p>Affichées : {{ cves_displayed }}</p>
-      <p>Critiques (CVSS >= 9) : {{ critical_cves }}</p>
-      <p>A patcher : {{ watched_cves }}</p>
+    <div class="flex">
+      <div class="badge badge-soft badge-primary">Affichées : {{ cves_displayed }}</div>
+      <div class="badge badge-soft badge-error">Critiques (CVSS >= 9) : {{ critical_cves }}</div>
+      <div class="badge badge-soft badge-warning">A patcher : {{ watched_cves }}</div>
     </div>
   </main>
 </template>
