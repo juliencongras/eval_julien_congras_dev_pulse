@@ -1,3 +1,3 @@
-function normalizeCveItem(){
-    
+export function normalizeCveItem(cveItem){
+    return cveItem;
 }

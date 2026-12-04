@@ -11,11 +11,14 @@
 <script setup>
   import { ref, computed } from 'vue';
   import cves from './data/cves.json';
+  import { normalizeCveItem } from './composables/useCveFeed';
 
-  const cves_displayed = computed(() => cves.length);
+  const cleaned_cves = ref(normalizeCveItem(cves));
+
+  const cves_displayed = computed(() => cleaned_cves.value.length);
   const critical_cves = computed(() => {
     var count = 0;
-    for(const x of cves){
+    for(const x of cleaned_cves.value){
       if(x.cvss >= 9){
         count += 1;
       }
