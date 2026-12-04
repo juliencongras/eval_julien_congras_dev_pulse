@@ -7,6 +7,28 @@
     </div>
 
     <div>
+      <h2 class="">Flux des vulnérabilités</h2>
+
+      <fieldset class="fieldset bg-base-200 border-base-300 rounded-box border p-4 flex">
+        <label class="label">Recherche (ID ou titre)</label>
+        <input type="text" class="input" placeholder="Ex. CVE-2026 ou XSS..." />
+
+        <label class="label">Sévérité</label>
+        <select type="text" class="input select" placeholder="Sévérités">
+          <option>Toutes les sévérités</option>
+        </select>
+
+        <label class="label">Stack technique</label>
+        <select type="text" class="input select" placeholder="Stack technique">
+          <option v-for="stack in authorised_stack">{{ stack }}</option>
+        </select>
+
+        <label class="label">
+          <input type="checkbox" class="checkbox" />
+          Afficher uniquement "A patcher"
+        </label>
+      </fieldset>
+
       <div v-for="cve in cleaned_cves" class="card card-border bg-base-100 w-96">
         <div class="card-body">
           <div>
@@ -36,6 +58,7 @@
   import { normalizeCveItem } from './composables/useCveFeed';
 
   const cleaned_cves = ref(normalizeCveItem(cves));
+  const authorised_stack = ["Vue", "Node.js", "Docker", "SQL", "Autre"];
 
   //Placeholder until I get the filtering system
   const cves_displayed = computed(() => cleaned_cves.value.length);
